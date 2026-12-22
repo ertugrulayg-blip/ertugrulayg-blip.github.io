@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08182e">
+<title>Winter Games · HenGame Studios</title>
+<meta name="description" content="16 kış sporu, bir turnuva. Tek başına, botlarla veya aynı bilgisayarda dört kişiye kadar oyna.">
+<link rel="icon" href="peak.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -30%,#1b4960,transparent 69%),#08182e;color:#effaff;font:15px system-ui,sans-serif;min-height:100svh;display:grid;place-content:center}
+main{width:min(96vw,1440px,calc((100svh - 132px)*16/9));margin:auto}header,nav,footer,.brand,button{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between}
+header{padding:0 0 16px}.brand{font-size:clamp(16px,2.1vw,26px);font-style:italic;letter-spacing:-.05em;font-weight:950}.brand img{width:44px}.brand span{color:#66e8e8}
+button{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid #53718c;color:inherit;border-radius:9px;background:#132e48;padding:10px 14px}button:hover{background:#23506d}button:focus-visible{outline:3px solid #ffda43}
+#full{background:#ffe05b;color:#0b2341;border-color:transparent}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+#stage{position:relative;aspect-ratio:16/9;box-shadow:0 16px 54px #0005,0 0 0 1px #538696;border-radius:14px;overflow:hidden;background:#071225}canvas{display:block;width:100%;height:100%;outline:none}
+#stage:fullscreen{border-radius:0;width:100vw;height:100vh;display:grid;place-items:center;background:#030b14}#stage:fullscreen canvas{width:min(100vw,177.7778vh);height:min(100vh,56.25vw)}
+#load{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;background:linear-gradient(165deg,#183e60,#091932);gap:14px;padding:5%;text-align:center}
+#load[hidden],button[hidden]{display:none}#load img{width:clamp(56px,10vw,125px)}#state{font-weight:700;font-size:clamp(15px,1.6vw,22px)}progress{width:min(360px,70vw);accent-color:#65f1ed;height:9px}
+footer{padding:17px 2px 0;color:#c1dae8;font-size:13px}footer strong{color:#68e7eb}footer small{font-weight:700;letter-spacing:.14em}
+dialog{border:1px solid #42718b;color:inherit;background:#102941;border-radius:16px;padding:24px;max-width:min(94vw,710px)}dialog::backdrop{background:#020d1acf}h2{margin:0;font-size:22px}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{padding:8px 14px 8px 0;text-align:left;border-bottom:1px solid #30506a}th{color:#6ce9e2}p{color:#cbe1ed;line-height:1.5}
+@media(max-width:740px),(max-height:520px){main{width:min(98vw,calc((100svh - 60px)*16/9))}footer{display:none}header{padding:4px 0 8px}.brand img{width:28px}button{font-size:12px;padding:7px}nav,.brand,button{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><img src="peak.svg" alt=""><div>WINTER <span>GAMES</span></div></div>
+<nav><button id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M4 9h2m2 0h2m2 0h2m2 0h3M4 12h2m2 0h2m2 0h2m2 0h3M7 15h10"/></svg>Tuşlar</button>
+<button id="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Tam ekran</button></nav></header>
+<div id="stage">
+<canvas id="game" width="1280" height="720" tabindex="0" aria-label="Winter Games oyun alanı"></canvas>
+<div id="load"><img src="peak.svg" alt=""><div id="state" role="status">Pistler hazırlanıyor…</div><progress id="bar" max="1" value="0"></progress><button id="again" hidden>Tekrar dene</button></div>
+</div>
+<footer><div><strong>16 branş</strong>　·　1–4 yerel oyuncu　·　Klavye veya oyun kolu</div><small>HENGAME STUDIOS</small></footer>
+</main>
+<dialog id="keys"><header><h2>Kontroller</h2><button id="closeKeys">Kapat ×</button></header>
+<div style="overflow:auto"><table>
+<tr><th>Oyuncu</th><th>Hareket</th><th>Aksiyon</th><th>Vur</th><th>Kartopu</th><th>Ritim</th><th>Zıpla</th><th>Ulti</th><th>Fren</th></tr>
+<tr><td>P1</td><td>W A S D</td><td>F</td><td>G</td><td>R</td><td>Q E</td><td>Z</td><td>X</td><td>1 (üst)</td></tr>
+<tr><td>P2</td><td>↑ ← ↓ →</td><td>B</td><td>N</td><td>Boşluk</td><td>V M</td><td>C</td><td>Sol Shift</td><td>2 (üst)</td></tr>
+<tr><td>P3</td><td>I J K L</td><td>O</td><td>P</td><td>T</td><td>Y U</td><td>H</td><td>Sağ Shift</td><td>Virgül</td></tr>
+<tr><td>P4</td><td>Num 8 4 5 6</td><td>1</td><td>2</td><td>3</td><td>7 9</td><td>0</td><td>Num Enter</td><td>Num .</td></tr>
+</table></div>
+<p>Enter ile başla, Esc ile duraklat. P4 sayısal tuş takımını kullanır. Kayakta ritim tuşlarına sırayla bas. Kızak ve skeleton’da aksiyon tuşuyla kapan.</p>
+<p>Turkuaz kristal sis, pembe çığ, sarı turbo verir. Tek başına yarışırken tüm kristaller turbodur.</p>
+<p>Bilgisayarda klavye veya oyun kolu gerekir. Lobiye aynı cihazdan oyuncu ya da bot ekleyebilirsin.</p>
+</dialog>
+<script>
+const $=s=>document.getElementById(s),canvas=$('game'),dialog=$('keys'),stage=$('stage');
+$('help').onclick=()=>dialog.showModal();
+$('closeKeys').onclick=()=>dialog.close();
+dialog.onclose=()=>canvas.focus();
+$('again').onclick=()=>location.reload();
+$('full').onclick=async()=>{try{await stage.requestFullscreen();canvas.focus()}catch{canvas.focus()}};
+if(!document.fullscreenEnabled)$('full').hidden=true;
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onpointerdown=()=>canvas.focus();
+window.addEventListener('keydown',e=>{
+ if(dialog.open){e.stopImmediatePropagation();return}
+ if(document.activeElement===canvas&&(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)))e.preventDefault();
+},true);
+function fail(reason){console.error(reason);$('state').textContent='Oyun açılamadı. WebGL 2 destekli bir masaüstü tarayıcıda donanım hızlandırmayı kontrol et.';$('bar').hidden=true;$('again').hidden=false}
+const loader=document.createElement('script');
+loader.src='Build/Web.loader.js?v=28d6b30f1b';
+loader.onerror=()=>fail('Unity loader');
+loader.onload=()=>createUnityInstance(canvas,{
+ dataUrl:'Build/Web.data.unityweb?v=9352af12ef',frameworkUrl:'Build/Web.framework.js.unityweb?v=b7edb93b2e',codeUrl:'Build/Web.wasm.unityweb?v=50ce7f58fb',
+ streamingAssetsUrl:'StreamingAssets',companyName:'HenGame Studios',productName:'Winter Games',productVersion:'1.0',
+ devicePixelRatio:Math.min(1.5,window.devicePixelRatio||1)
+},n=>{$('bar').value=n;$('state').textContent=n>.97?'Kamp ateşi yakılıyor…':'Pistler hazırlanıyor · %'+Math.floor(n*100)})
+.then(()=>{$('load').hidden=true;canvas.focus()}).catch(fail);
+document.body.append(loader);
+</script></body></html>
