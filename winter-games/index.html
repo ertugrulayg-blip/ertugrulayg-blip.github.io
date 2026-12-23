@@ -62,10 +62,10 @@ window.addEventListener('keydown',e=>{
 },true);
 function fail(reason){console.error(reason);$('state').textContent='Oyun açılamadı. WebGL 2 destekli bir masaüstü tarayıcıda donanım hızlandırmayı kontrol et.';$('bar').hidden=true;$('again').hidden=false}
 const loader=document.createElement('script');
-loader.src='Build/Web.loader.js?v=0934a3f3b3';
+loader.src='Build/Web.loader.js?v=99c392a2ec';
 loader.onerror=()=>fail('Unity loader');
 loader.onload=()=>createUnityInstance(canvas,{
- dataUrl:'Build/Web.data.unityweb?v=c0b75c403c',frameworkUrl:'Build/Web.framework.js.unityweb?v=4b93ea56ce',codeUrl:'Build/Web.wasm.unityweb?v=d0f5bdc12a',
+ dataUrl:'Build/Web.data.unityweb?v=83fed78a53',frameworkUrl:'Build/Web.framework.js.unityweb?v=6627c73cbb',codeUrl:'Build/Web.wasm.unityweb?v=74cb5ef845',
  streamingAssetsUrl:'StreamingAssets',companyName:'HenGame Studios',productName:'Winter Games',productVersion:'1.0',
  devicePixelRatio:Math.min(1,1280/Math.max(1,canvas.clientWidth),window.devicePixelRatio||1)
 },n=>{$('bar').value=n;$('state').textContent=n>.97?'Kamp ateşi yakılıyor…':'Pistler hazırlanıyor · %'+Math.floor(n*100)})
