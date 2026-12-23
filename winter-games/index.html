@@ -41,9 +41,9 @@ dialog{border:1px solid #42718b;color:inherit;background:#102941;border-radius:1
 <tr><td>P3</td><td>I J K L</td><td>O</td><td>P</td><td>T</td><td>Y U</td><td>H</td><td>Sağ Shift</td><td>Virgül</td></tr>
 <tr><td>P4</td><td>Num 8 4 5 6</td><td>1</td><td>2</td><td>3</td><td>7 9</td><td>0</td><td>Num Enter</td><td>Num .</td></tr>
 </table></div>
-<p>Enter ile başla, Esc ile duraklat. P4 sayısal tuş takımını kullanır. Kayakta Q ve E ile sırayla it, ikisine birlikte basarak çift itiş yap. Bobsleigh’de W ile hızını koru. Snowboard’da A/D ile dengeni sağla.</p>
+<p>Enter ile başla, Esc ile duraklat. P4 sayısal tuş takımını kullanır. Kayakta Q ve E ile sırayla it, ikisine birlikte basarak çift itiş yap. Bobsleigh’de W ile hızını koru. Snowboard’da A/D ile rayda dengeni koru. Kızaklarda aynı olukta yarışırken duvarın üstüne çıkarsan uçarsın.</p>
 <p>Turkuaz bulut sis, pembe dağ çığ, sarı ok turbo verir. Tek başına sadece turbo çıkar. Buz sahalarında ulti ve kartopu yok.</p>
-<p>Sürat pateninde Q/E ile adım at. Artistik patinajda gösterge yeşilken Boşluk tuşuna bas. Biatlonda F ile önce yatay, sonra dikey nişanı sabitle. Finişte yeşili F ile yakala.</p>
+<p>Sürat pateninde Q/E ile adım at, A/D ile solla. Körlingde son üç saniyede çizgi gerisinde F ile atışı hazırla. Artistik patinajda gösterge yeşilken Boşluk tuşuna bas. Hızını artırarak çift dönüş veya üçlü sıçrama yap. Biatlonda F ile önce yatay, sonra dikey nişanı sabitle. Finişte yeşili F ile yakala.</p>
 <p>Bilgisayarda klavye veya oyun kolu gerekir. Lobiye aynı cihazdan oyuncu ya da bot ekleyebilirsin.</p>
 </dialog>
 <script>
@@ -62,10 +62,10 @@ window.addEventListener('keydown',e=>{
 },true);
 function fail(reason){console.error(reason);$('state').textContent='Oyun açılamadı. WebGL 2 destekli bir masaüstü tarayıcıda donanım hızlandırmayı kontrol et.';$('bar').hidden=true;$('again').hidden=false}
 const loader=document.createElement('script');
-loader.src='Build/Web.loader.js?v=834cc81736';
+loader.src='Build/Web.loader.js?v=1c872edf72';
 loader.onerror=()=>fail('Unity loader');
 loader.onload=()=>createUnityInstance(canvas,{
- dataUrl:'Build/Web.data.unityweb?v=00d51a76f5',frameworkUrl:'Build/Web.framework.js.unityweb?v=8394a5ac55',codeUrl:'Build/Web.wasm.unityweb?v=4dce9581e1',
+ dataUrl:'Build/Web.data.unityweb?v=9ae7d4c14e',frameworkUrl:'Build/Web.framework.js.unityweb?v=3c79c378be',codeUrl:'Build/Web.wasm.unityweb?v=a3145946be',
  streamingAssetsUrl:'StreamingAssets',companyName:'HenGame Studios',productName:'Winter Games',productVersion:'1.0',
  devicePixelRatio:Math.min(1.5,window.devicePixelRatio||1)
 },n=>{$('bar').value=n;$('state').textContent=n>.97?'Kamp ateşi yakılıyor…':'Pistler hazırlanıyor · %'+Math.floor(n*100)})
